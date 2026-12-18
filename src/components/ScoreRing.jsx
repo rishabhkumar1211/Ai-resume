@@ -25,7 +25,7 @@ const ScoreRing = ({ score, size = 120, strokeWidth = 8 }) => {
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke="#7c6af7"
+          stroke="#3b82f6"
           strokeWidth={strokeWidth}
           fill="none"
           strokeDasharray={circumference}

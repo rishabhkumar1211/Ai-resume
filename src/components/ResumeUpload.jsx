@@ -21,7 +21,7 @@ const ResumeUpload = ({ onFileSelect, onAnalyze, isAnalyzing, selectedFile }) =>
   return (
     <div className="card">
       <div className="card-header">
-        <div className="card-icon">📄</div>
+        <div className="card-icon" aria-hidden="true">PDF</div>
         <div>
           <h2>Upload Resume</h2>
           <p>Upload your resume for ATS analysis</p>

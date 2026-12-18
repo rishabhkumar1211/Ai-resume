@@ -532,8 +532,8 @@ ${previousAnswers.length > 0 ? `\nCandidate's last answer: "${previousAnswers[pr
         <div className="ai-header-left">
           <div className="ai-logo-mark">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="#6366f1"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#6366f1" strokeWidth="2" fill="none" strokeLinecap="round"/>
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="#3b82f6"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round"/>
             </svg>
           </div>
           <div>

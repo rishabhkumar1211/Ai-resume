@@ -12,9 +12,9 @@ const ScoreSection = ({ atsResult }) => {
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return "#6af7c0";
-    if (score >= 60) return "#f7c06a";
-    return "#f76a6a";
+    if (score >= 80) return "#10b981";
+    if (score >= 60) return "#f59e0b";
+    return "#ef4444";
   };
 
   return (
@@ -34,17 +34,17 @@ const ScoreSection = ({ atsResult }) => {
         <MetricCard 
           label="Formatting" 
           score={atsResult.metrics?.formatting || 0} 
-          color="#7c6af7"
+          color="#3b82f6"
         />
         <MetricCard 
           label="Readability" 
           score={atsResult.metrics?.readability || 0} 
-          color="#f7c06a"
+          color="#f59e0b"
         />
         <MetricCard 
           label="Relevance" 
           score={atsResult.metrics?.relevance || 0} 
-          color="#6af7c0"
+          color="#10b981"
         />
       </div>
     </div>

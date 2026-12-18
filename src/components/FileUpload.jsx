@@ -98,7 +98,7 @@ const FileUpload = ({ onFileSelect, acceptedTypes, maxSize = 10 * 1024 * 1024 })
         onChange={handleFileInput}
         style={{ display: 'none' }}
       />
-      <div className="upload-icon">📄</div>
+      <div className="upload-icon" aria-hidden="true">↑</div>
       <h3>Drop your resume here</h3>
       <p>or click to browse files</p>
       <div className="format-chips">

@@ -8,39 +8,22 @@ const Header = () => {
     <>
       <header className="header">
         <div className="logo">
-          <div className="logo-icon">📊</div>
+          <div className="logo-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+          </div>
           <span>ATSPro</span>
-          <div className="badge">AI</div>
         </div>
         <div className="header-actions">
-          <div 
-            className="help-button-container"
-            onClick={() => setShowHelp(true)}
-            style={{
-              background: 'linear-gradient(135deg, #7c6af7, #6af7c0)',
-              color: '#ffffff',
-              border: '2px solid #7c6af7',
-              padding: '12px 20px',
-              borderRadius: '12px',
-              fontWeight: '700',
-              fontSize: '14px',
-              boxShadow: '0 4px 12px rgba(124, 106, 247, 0.4)',
-              cursor: 'pointer',
-              minWidth: '130px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              justifyContent: 'center',
-              position: 'relative',
-              visibility: 'visible',
-              opacity: 1
-            }}
-          >
-            📚 Help
-          </div>
+          <button type="button" className="help-link" onClick={() => setShowHelp(true)}>
+            Help
+          </button>
         </div>
       </header>
-      
+
       <Help isOpen={showHelp} onClose={() => setShowHelp(false)} />
     </>
   );

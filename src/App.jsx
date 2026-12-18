@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import * as mammoth from "mammoth";
 import Header from "./components/Header";
 import Tabs from "./components/Tabs";
@@ -9,11 +9,11 @@ import IssuesSection from "./components/IssuesSection";
 import Button from "./components/Button";
 import EmptyState from "./components/EmptyState";
 import AIInterview from "./components/AIInterview";
-import { initCustomCursor } from "./utils/cursor";
 import "./styles/animations.css";
 import "./styles/components.css";
 import "./styles/responsive.css";
 import "./App.css";
+import "./styles/professional.css";
 
 const GROQ_MODEL = import.meta.env.VITE_GROQ_MODEL || "openai/gpt-oss-120b";
 const OPENAI_API = import.meta.env.DEV ? "/api/openai/v1/chat/completions" : "/api/proxy";
@@ -179,11 +179,6 @@ export default function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [atsResult, setAtsResult] = useState(null);
 
-  // Initialize custom cursor
-  useEffect(() => {
-    const cleanup = initCustomCursor();
-    return cleanup;
-  }, []);
 
   // Handle file selection (just store the file, don't analyze yet)
   const handleFileSelect = (file) => {
@@ -260,41 +255,23 @@ ${jobDescription ? `JOB DESCRIPTION: ${jobDescription.slice(0, 1500)}` : "No job
   };
 
   const tabs = [
-    { id: "upload", label: "Upload", icon: "📄" },
-    { id: "results", label: "Results", icon: "📊" },
-    { id: "interview", label: "Interview", icon: "🎤" }
+    { id: "upload", label: "Upload" },
+    { id: "results", label: "Results" },
+    { id: "interview", label: "Interview practice" }
   ];
 
   return (
     <div className="app">
-      <div className="noise"></div>
-      <div className="grid-bg"></div>
-      <div className="orb orb-1"></div>
-      <div className="orb orb-2"></div>
-      <div className="orb orb-3"></div>
-      <div className="particles">
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-        <div className="particle"></div>
-      </div>
-      
       <Header />
       
       <main className="main">
         <div className="hero fade-in-up">
-          <div className="hero-tag float-element">✨ AI-Powered Analysis</div>
-          <h1 className="text-gradient-animate">ATS Resume <span>Optimizer</span></h1>
-          <p className="glow-hover">Get your resume past ATS systems and land more interviews with AI-powered optimization</p>
+          <div className="hero-tag">AI-powered analysis</div>
+          <h1>ATS Resume <span>Optimizer</span></h1>
+          <p>Check how applicant tracking systems read your resume, fix keyword and formatting gaps, and practice interviews with instant feedback.</p>
         </div>
 
-        <Tabs activeTab={activeTab} onTabChange={setActiveTab} tabs={tabs} className="reveal-scale" />
+        <Tabs activeTab={activeTab} onTabChange={setActiveTab} tabs={tabs} />
 
         {activeTab === "upload" && (
           <div className="fade-in-up">
@@ -311,7 +288,7 @@ ${jobDescription ? `JOB DESCRIPTION: ${jobDescription.slice(0, 1500)}` : "No job
           <>
             {atsResult ? (
               <div className="fade-in-up">
-                <div className="card interactive hover-reveal">
+                <div className="card">
                   <ScoreSection atsResult={atsResult} />
                   <KeywordAnalysis 
                     keywordsFound={atsResult.keywords_found}
@@ -328,9 +305,9 @@ ${jobDescription ? `JOB DESCRIPTION: ${jobDescription.slice(0, 1500)}` : "No job
               </div>
             ) : (
               <div className="fade-in-up">
-                <div className="card interactive">
+                <div className="card">
                   <EmptyState 
-                    icon="📊"
+                    icon=""
                     title="No Analysis Yet"
                     description="Upload and analyze your resume to see detailed ATS optimization results"
                   />
