@@ -166,8 +166,9 @@ ${previousAnswers.length > 0 ? `\nCandidate's last answer: "${previousAnswers[pr
           "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          max_tokens: 150,
+          model: import.meta.env.VITE_GROQ_MODEL || "openai/gpt-oss-120b",
+          reasoning_effort: "low",
+          max_tokens: 500,
           temperature: 0.85,
           messages: [
             { role: "system", content: systemPrompt },
@@ -244,8 +245,9 @@ ${previousAnswers.length > 0 ? `\nCandidate's last answer: "${previousAnswers[pr
           "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          max_tokens: 200,
+          model: import.meta.env.VITE_GROQ_MODEL || "openai/gpt-oss-120b",
+          reasoning_effort: "low",
+          max_tokens: 500,
           temperature: 0.7,
           messages: [
             {

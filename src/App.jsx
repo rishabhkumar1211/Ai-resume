@@ -15,7 +15,7 @@ import "./styles/components.css";
 import "./styles/responsive.css";
 import "./App.css";
 
-const GROQ_MODEL = import.meta.env.VITE_GROQ_MODEL || "llama-3.3-70b-versatile";
+const GROQ_MODEL = import.meta.env.VITE_GROQ_MODEL || "openai/gpt-oss-120b";
 const OPENAI_API = import.meta.env.DEV ? "/api/openai/v1/chat/completions" : "/api/proxy";
 
 // PDF Loader
@@ -94,7 +94,8 @@ const callClaude = async (messages, system, maxTokens = 1000) => {
     },
     body: JSON.stringify({
       model: GROQ_MODEL,
-      max_tokens: maxTokens,
+      reasoning_effort: "low",
+      max_tokens: Math.max(maxTokens, 1500),
       messages: [
         { role: "system", content: system },
         ...messages
