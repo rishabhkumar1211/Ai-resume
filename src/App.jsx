@@ -15,6 +15,7 @@ import "./styles/components.css";
 import "./styles/responsive.css";
 import "./App.css";
 
+const GROQ_MODEL = import.meta.env.VITE_GROQ_MODEL || "llama-3.3-70b-versatile";
 const OPENAI_API = import.meta.env.DEV ? "/api/openai/v1/chat/completions" : "/api/proxy";
 
 // PDF Loader
@@ -92,7 +93,7 @@ const callClaude = async (messages, system, maxTokens = 1000) => {
       ...(apiKey && { "Authorization": `Bearer ${apiKey}` })
     },
     body: JSON.stringify({
-      model: "llama-3.1-8b-instant",
+      model: GROQ_MODEL,
       max_tokens: maxTokens,
       messages: [
         { role: "system", content: system },
